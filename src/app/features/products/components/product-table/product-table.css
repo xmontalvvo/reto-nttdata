@@ -1,0 +1,104 @@
+.table-container {
+  width: 100%;
+  overflow: auto;
+  max-height: 460px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.table-container thead {
+  background-color: var(--bg-light);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-container th {
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 14px;
+  color: #677788;
+  border-bottom: 2px solid #efefef;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-container td {
+  padding: 8px 20px;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+  color: #444;
+  vertical-align: middle;
+}
+
+.table-container tbody tr:hover {
+  background-color: #f3f1f1;
+}
+
+.product-logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+.actions {
+  text-align: center;
+  width: 60px;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 22px;
+  color: #a0aec0;
+  display: inline-block;
+  padding: 5px;
+  transition: color 0.2s ease;
+}
+
+.action-icon:hover {
+  color: var(--secondary-color);
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #f3f4f6;
+  color: var(--secondary-color);
+}

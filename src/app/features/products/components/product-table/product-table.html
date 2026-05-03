@@ -1,0 +1,41 @@
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre del producto</th>
+        <th>Descripción</th>
+        <th>Fecha de liberación</th>
+        <th>Fecha de reestructuración</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of visibleProducts(); track product.id) {
+        <tr>
+          <td><img [src]="product.logo" [alt]="product.name" class="product-logo"></td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.date_release }}</td>
+          <td>{{ product.date_revision }}</td>
+          <td class="actions">
+            <div class="dropdown">
+              <span class="action-icon" (click)="dropdown(product.id, $event)">⋮</span>
+              @if (activeDropdown() === product.id) {
+                <div class="dropdown-menu">
+                  <button class="dropdown-item" (click)="editProduct(product, $event)">Editar</button>
+                </div>
+              }
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 20px;">
+            No se encontraron productos financieros
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

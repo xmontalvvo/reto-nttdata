@@ -1,0 +1,28 @@
+<div class="main-container">
+
+  <section class="content">
+    <div class="table-actions">
+      <input #searchInput type="text" placeholder="Search..." class="search-input"
+        (input)="onSearch(searchInput.value)">
+      <button class="btn-primary" routerLink="new">Agregar</button>
+    </div>
+
+    <div class="table-card">
+      @if (loadError()) {
+        <div class="load-error">{{ loadError() }}</div>
+      }
+      <product-table [products]="products()" [pageSize]="pageSize()" />
+
+      <div class="table-footer">
+        <span class="results-count">
+          {{ products().length }} Resultados
+        </span>
+        <select #sizeSelect class="page-size-select" (change)="onPageSizeChange(+sizeSelect.value)">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+    </div>
+  </section>
+</div>
